@@ -22,7 +22,7 @@ Examples of region pairs in Azure are West US paired with East US and Southeast 
 
 ![Region Pair](images/region_pairs.png)
 
-In addition to regular regions, Azure also has `sovereign regions`. Sovereign regions are instances of Azure that are isolated from the main instance of Azure. You may need to use a sovereign region for compliance or legal purposes.
+In addition to regular regions, Azure also has `sovereign regions` . Sovereign regions are instances of Azure that are isolated from the main instance of Azure. You may need to use a sovereign region for compliance or legal purposes.
 
 ## Azure Management infrastructure
 
@@ -34,11 +34,11 @@ A `resource` is the basic building block of Azure. Anything you create, provisio
 
 ![Azure Subscription](images/azure_subscription.png)
 
-`Resources go into resource groups, and resource groups go into subscriptions.`
+ `Resources go into resource groups, and resource groups go into subscriptions.`
 
 Important facts about management groups:
 
-A single directory supports up to 10,000 management groups.
+A single directory supports up to 10, 000 management groups.
 Each management group and subscription can have only one parent.
 
 ![Management group hierarchy](images/management_group_hierarchy.png)
@@ -50,6 +50,159 @@ Each management group and subscription can have only one parent.
 2. What happens to the resources within a resource group when an action or setting at the Resource Group level is applied? The setting is applied to current and future resources.
 
 3. 3. What Azure feature replicates resources across regions that are at least 300 miles away from each other? Region pairs
-
 # Azure compute services
+
+## Azure virtual machines
+
+With Azure Virtual Machines (VMs), you can run virtualized servers in Azure as infrastructure as a service (IaaS).
+
+### Examples of when to use VMs
+
+* Testing and development
+* cloud application hosting
+* datacenter extension
+* disaster recovery
+* lift and shift migration
+
+### VM resources and sizing
+
+When you provision a VM, you choose resources such as:
+
+Size (purpose, number of processor cores, and amount of RAM)
+Storage disks (hard disk drives, solid state drives, etc.)
+Networking (virtual network, public IP address, and port configuration)
+
+Family |	Typical focus |	Example use
+------|---------------------|-----------
+B-series |	Burstable, cost-efficient |	Dev/test workloads with occasional CPU spikes
+D-series |	General purpose |	Web servers, small-to-medium app servers
+E-series |	Memory optimized |	In-memory databases, analytics workloads
+F-series |	Compute optimized |	CPU-intensive application tiers
+M-series |	Large memory footprint |	Large enterprise databases
+L-series |	Storage optimize |d	High-throughput storage and data processing
+N-series |	GPU enabled |	AI training/inference and graphics workloads
+
+Each VM also has options that you can customize based on your needs. You can adjust the number of virtual CPUs (vCPUs), the amount of RAM, and the storage disk configuration.
+
+Some of the adjustments you can make are:
+
+vCPU count: affects compute capacity for concurrent and CPU-bound workloads.
+RAM: affects how much working data the VM can keep in memory.
+Disk configuration: affects storage capacity, IOPS, and throughput.
+Network throughput: affects data transfer performance in and out of the VM.
+Premium SSD support: indicates whether the size supports premium managed disks.
+Hardware generation: indicates platform generation and can affect baseline performance
+
+![VM name read](images/vm_name_read.png)
+
+- D: the VM family (general purpose in this case)
+- 2: the number of vCPUs in this size
+- s: supports Premium SSD storage
+- v5: hardware generation for that family
+
+## Azure virtual desktop
+
+Use Azure Virtual Desktop when a team needs centralized desktop and app access across distributed users, contractors, or hybrid workers. For example, a support team can use standardized cloud-hosted desktops so each shift has the same tools, access policies, and security controls.
+
+If you need a full desktop experience for many users with centralized management, Azure Virtual Desktop is often easier to operate than building separate VM-based desktop environments for each user group.
+
+Key points
+- It centralizes desktop and app delivery in Azure and integrates with Microsoft Entra ID for identity and access controls.
+- It helps reduce data exposure on local devices because apps and data can remain in Azure-hosted sessions.
+- It supports single-session and multi-session Windows experiences, depending on user and workload needs.
+
+## Azure Containers
+
+Containers are a virtualization environment. Much like running multiple virtual machines on a single physical host, you can run multiple containers on a single physical or virtual host.
+
+### Azure Container Instances
+
+Azure Container Instances offer the fastest and simplest way to run a container in Azure, without managing any virtual machines or adopting extra services. Azure Container Instances are a platform as a service (PaaS) offering. You upload your containers and the service runs them for you.
+
+### Azure Container Apps
+
+Azure Container Apps are similar in many ways to a container instance. Container Apps also include built-in load balancing and scaling, so your design can adapt to changing demand.
+
+### Azure Kubernetes Service
+
+Azure Kubernetes Service (AKS) is a container orchestration service. An orchestration service manages the lifecycle of containers. When you're deploying a fleet of containers, AKS can make fleet management simpler and more efficient.
+
+#### Use containers in your solutions
+
+Containers are often used to create solutions that use a microservice architecture. In this architecture, you break solutions into smaller, independent pieces. For example, you might split a website into a container hosting your front end, another hosting your back end, and a third for storage. This split lets you maintain, scale, or update each part of your app independently.
+
+Imagine your website back end reaches capacity, but the front end and storage aren't stressed. With containers, you can scale the back end separately to improve performance. You can also change the storage service or modify the front end without affecting the other components.
+
+## Azure functions
+
+Azure Functions runs your code when it's triggered and automatically deallocates resources when the function finishes. In this model, Azure charges you only for the CPU time used while your function runs.
+
+Using Azure Functions is ideal when you're only concerned about the code running your service and not about the underlying platform or infrastructure. Functions are commonly used when you need to perform work in response to an event (often via a REST request), timer, or message from another Azure service, and when that work can be completed quickly, within seconds or less.
+
+Functions can be either `stateless or stateful`. When they're stateless (the default), they behave as if they restart every time they respond to an event. When they're stateful (called Durable Functions), the runtime passes a context through the function to track prior activity.
+
+Functions are a key component of serverless computing. They're also a general compute platform for running any type of code. If the needs of your app change, you can deploy the project in an environment that isn't serverless. This flexibility lets you manage scaling, run on virtual networks, and even completely isolate the functions.
+
+## AI, machine learning, and IoT/Edge services in Azure
+
+Azure AI services provides prebuilt capabilities for common AI scenarios, such as language, speech, vision, and document processing. These services are useful when you want to add intelligent features through APIs instead of training your own model first.
+
+Azure OpenAI Service is another AI option in Azure that supports generative AI scenarios, such as chat and content generation, with built-in security and governance controls.
+
+![Azure Scenario](images/azure_scenario.png)
+
+- Use Azure AI services when you need prebuilt AI features exposed through APIs.
+- Use Azure Machine Learning when you need custom model development and management.
+- Use Azure IoT services when your solution centers on connected devices and telemetry.
+
+## Azure app service
+
+App Service lets you build and host web apps, background jobs, mobile back-ends, and RESTful APIs in the programming language of your choice without managing infrastructure. It offers automatic scaling and high availability. App Service supports Windows and Linux and supports automated deployments from GitHub, Azure DevOps, or any Git repo for continuous deployment.
+
+With App Service, you can host most common app styles:
+
+- Web apps
+- API apps
+- WebJobs
+- Mobile apps
+
+App Service handles most of the infrastructure decisions you deal with in hosting web-accessible apps:
+
+- Deployment and management are integrated into the platform.
+- Endpoints can be secured.
+- Sites can be scaled quickly to handle high traffic loads.
+- The built-in load balancing and traffic manager provide high availability.
+
+### Web apps
+
+App Service includes full support for hosting web apps by using ASP.NET, ASP.NET Core, Java, Ruby, Node.js, PHP, or Python. You can choose either Windows or Linux as the host operating system.
+
+### API apps
+
+Much like hosting a website, you can build REST-based web APIs by using your choice of language and framework. App Service provides full Swagger support and the ability to package and publish your API in Azure Marketplace. The published APIs can be consumed from any HTTP- or HTTPS-based client.
+
+### WebJobs
+
+You can use the WebJobs feature to run a program (.exe, Java, PHP, Python, or Node.js) or script (.cmd, .bat, PowerShell, or Bash) in the same context as a web app, API app, or mobile app. They can be scheduled or run by a trigger. WebJobs are often used to run background tasks as part of your application logic.
+
+### Mobile apps
+
+Use the Mobile Apps feature of App Service to quickly build a back end for iOS and Android apps. With just a few actions in the Azure portal, you can:
+
+- Store mobile app data in a cloud-based SQL database.
+- Authenticate customers against common social providers, such as MSA, Google, X, and Facebook.
+- Send push notifications.
+- Execute custom back-end logic in C# or Node.js.
+
+On the mobile app side, there's SDK support for native iOS and Android, Xamarin, and React Native apps.
+
+## Assessment
+
+1. Which Azure Virtual Machine feature staggers updates across VMs based on their update domain and fault domain? Availability sets
+
+2. Which Azure compute option is event-driven and serverless, so you can run code without managing virtual machines? Azure Functions
+
+3. Which Azure service lets organizations host web apps and APIs without managing the underlying infrastructure? Azure App Service
+
+4. Which Azure service category provides prebuilt APIs for capabilities like vision, speech, and language without training your own model from scratch? Azure AI services
 
